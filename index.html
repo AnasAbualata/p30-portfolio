@@ -17,12 +17,23 @@ dialog{background:transparent;border:none;padding:0;color:white;width:min(94vw,1
 @media(max-width:760px){header{height:66px}.brand{font-size:16px}.brand svg{width:26px}nav,header{gap:14px}nav button{padding-inline-start:12px}nav a:last-of-type{display:none}.hero{margin-top:0;display:block;padding-block:0 65px;min-height:0}.hero img,[dir=rtl] .hero img{width:146%;position:relative;display:block;inset-inline-start:auto;margin:0 -23% -6%;transform:none;mask-image:linear-gradient(transparent,black 10%,black 75%,transparent)}h1{font-size:11.6vw;margin:.1em 0 .2em}h1 span{display:inline}.play{margin-top:22px}.play svg{width:48px}.grid{grid-template-columns:1fr 1fr;gap:28px 14px}.grid .row{display:grid;font-size:16px}.row{margin-bottom:20px}#scenes>.row a{font-size:13px}h2{font-size:7vw}#about{grid-template-columns:1fr;padding:38px 0;margin-top:54px}footer{font-size:14px}}
 @media(max-width:375px){nav a{display:none}.grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-</style></head>
+</style><link rel="stylesheet" href="viewer.css"><script type="module" src="viewer.js"></script></head>
 <body id="top"><header><a href="#top" class="brand"><svg viewBox="0 0 40 34" fill="none" stroke="currentColor" stroke-width="3"><path d="M2 31 19 3 36 31H21L14 20M10 31 22 11"/></svg>Anas Abualata</a>
-<nav><a href="#scenes" data-ar="المشاهد">Scenes</a><a href="#about" data-ar="عن المشروع">Project</a><button id="lang">العربية</button></nav></header>
+<nav><a href="#model" data-ar="مجسم 3D">3D view</a><a href="#scenes" data-ar="المشاهد">Scenes</a><a href="#about" data-ar="عن المشروع">Project</a><button id="lang">العربية</button></nav></header>
 <main><section class="hero"><img src="hero.jpg" alt="Huawei P30 Pro exploded view" fetchpriority="high">
 <div><h1 dir="ltr"><span>Huawei</span> P30 Pro</h1><p data-ar="هندسة الهاتف من الداخل">Engineering Unveiled</p>
 <button class="play" data-start="0"><svg viewBox="0 0 60 60" fill="currentColor"><path d="M24 19v22l18-11z"/></svg><span data-ar="شاهد الفيلم">Watch film</span><small>01:08</small></button></div></section>
+<section id="model">
+<div class="row"><h2 data-ar="استكشف الهاتف ثلاثي الأبعاد">Explore in 3D</h2><button id="reset" data-ar="↺ إعادة ضبط">↺ Reset view</button></div>
+<div class="stage">
+<canvas tabindex="0" aria-label="3D phone · arrow keys rotate, +/- zoom" aria-describedby="help"></canvas>
+<div id="loading" role="status"><span data-ar="جارٍ تحميل المجسم…">Loading model…</span><progress></progress></div>
+<div id="fail" hidden><p data-ar="تعذر تحميل المجسم. تحقق من الاتصال ودعم WebGL 2.">Check your connection and WebGL 2 support.</p><button onclick="location.reload()" data-ar="إعادة المحاولة">Retry</button></div>
+<div class="zoom" dir="ltr"><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button><button id="expand" aria-label="Full screen">⛶</button></div>
+</div>
+<div class="rail"><button id="closeModel" data-ar="تركيب">Assemble</button><input type="range" id="spread" min="0" max="100" value="0" aria-label="Disassembly · التفكيك"><button id="openModel" data-ar="تفكيك">Explode</button></div>
+<p id="help" data-ar="اسحب للتدوير، وقرّب بإصبعين أو بعجلة الماوس. لتحريك المجسم اسحب بإصبعين أو مع Shift. حرّك الشريط لفصل الطبقات أو إعادتها.">Drag to rotate. Pinch or scroll to zoom. Pan with two fingers or Shift + drag. Slide to separate the layers or bring them back together.</p>
+</section>
 <section id="scenes"><div class="row"><h2 data-ar="مشاهد مختارة">Selected scenes</h2><a href="film.mp4" download="Engineering-Unveiled.mp4" data-ar="تنزيل 1080p ↓">Download 1080p ↓</a></div><div class="grid"></div></section>
 <section id="about"><h2 data-ar="عن المشروع">The project</h2><article><p data-ar="كيف تتسع كاميرا بتقريب بصري ٥ أضعاف داخل هاتف رفيع؟ يتتبع الفيلم الضوء عند انعكاسه بزاوية ٩٠ درجة داخل المنشور، ثم مروره عبر العدسات الموازية لظهر الهاتف حتى يصل إلى المستشعر.">How does a 5× telephoto camera fit inside a slim phone? A prism turns incoming light through 90°. The film follows it through a row of lenses running parallel to the back of the phone, all the way to the sensor.</p>
 <p data-ar="مشروع مستقل من ١٥ لقطة. بُني النموذج في Blender، ونُفّذ التحريك والرندر باستخدام Python وModernGL بدقة 4K و٦٠ إطارًا في الثانية. المكونات الداخلية تقريبية، ومسار الضوء يوضّح المبدأ البصري بصورة مبسطة.">An independent 15-shot production modeled in Blender, animated with Python and rendered in ModernGL at 4K 60 fps. The internal layout is reconstructed from public references. The light path uses a simplified optical model.</p></article></section></main>

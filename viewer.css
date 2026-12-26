@@ -1,0 +1,17 @@
+#model{margin:2rem 0 6vw;scroll-margin-top:16px}
+#model .row{margin-bottom:18px}
+#reset,.rail button,#fail button{color:var(--ice);padding:10px 0}
+.stage{position:relative;background:radial-gradient(ellipse at 50% 46%,#192f49,#080f1b 63%,#050911);height:clamp(350px,63vh,780px)}
+.stage canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+.stage canvas:active{cursor:grabbing}
+#loading,#fail{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center}
+progress{display:block;margin:14px auto;accent-color:var(--ice);height:5px}
+.zoom{position:absolute;right:12px;bottom:12px;display:flex;background:#050911c9;border:1px solid #324157;border-radius:8px}
+.zoom button{font-size:24px;width:44px;height:44px}
+.rail{display:flex;align-items:center;gap:20px;max-width:780px;margin:15px auto 5px}
+.rail input{flex:1;min-width:0;height:38px;accent-color:var(--ice);cursor:pointer}
+#help{color:var(--mute);text-align:center;font-size:15px;line-height:1.6}
+#model.large{position:fixed;inset:0;z-index:5;background:#03050a;margin:0;padding:16px;display:flex;flex-direction:column}
+.large .stage{flex:1;min-height:0}.large .rail{width:100%}body:has(.large){overflow:hidden}
+@media(max-width:760px){#model{margin:0 0 48px}#model h2{font-size:6vw}#model .row{gap:6px}#model button:not(.zoom button){font-size:15px}.rail{gap:10px}.stage{height:52svh}.zoom button{width:40px;height:40px}nav a:first-child{display:inline}nav a:nth-child(2){display:none}#help{font-size:14px}}
+button:disabled{opacity:.5;cursor:wait}@media(max-width:380px){header .brand{font-size:14px}header .brand svg{width:19px}header nav{gap:8px;font-size:13px}}
